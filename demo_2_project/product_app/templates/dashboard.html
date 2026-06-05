@@ -1,0 +1,45 @@
+{% extends "master/base.html" %}
+{% block body %}
+<form method="GET">
+    <div class="row g-3 align-items-center">
+  <div class="col-auto">
+    <label for="inputPassword6" class="col-form-label">Password</label>
+  </div>
+  <div class="col-auto">
+    <input type="text" id="inputPassword6"name="search_data" class="form-control" aria-describedby="passwordHelpInline"placeholder=
+    "search with name,category and price">
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-primary">Search</button>
+    <a href="{% url 'dashboard' %}" class="btn btn-success">Show all</a>
+  </div>
+</div>
+</form>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Product_Image</th>
+            <th>Status</th>
+            <th>Date_Time</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for i in products %}
+        <tr>
+            <td>{{i.name}}</td>
+            <td>{{i.category}}</td>
+            <td>{{i.price}}</td>
+            <td>{{i.qty}}</td>
+            <td><img src="/{{i.image}}" alt="" width="100px"></td>
+            <td>{{i.status}}</td>
+            <td>{{i.created_at}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock body %}

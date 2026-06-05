@@ -1,0 +1,45 @@
+{% extends "master/base.html" %}
+{% block body %}
+<form method="GET">
+    <div class="row g-3 align-items-center">
+  <div class="col-auto">
+    <select class="form-select"name="filter_data" aria-label="Default select example">
+  
+  <option value= "Available" {% if filter_data == 'Available' %}selected{% endif %}>Available</option>
+  <option value= "Out of Stock"{% if filter_data == 'Out of Stock' %}selected{% endif %}>Out of Stock</option>
+  
+</select>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-primary">Search</button>
+    <a href="{% url 'product' %}" class="btn btn-danger">Clear</a>
+  </div>
+</div>
+</form>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Categoty</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Product_Image</th>
+            <th>Status</th>
+            <th>Date_Time</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for i in products %}
+        <tr>
+            <td>{{i.name}}</td>
+            <td>{{i.category}}</td>
+            <td>{{i.price}}</td>
+            <td>{{i.qty}}</td>
+            <td><img src="/{{i.image}}" alt="" width="100px"></td>
+            <td>{{i.status}}</td>
+            <td>{{i.created_at}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock body %}
